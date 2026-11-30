@@ -1,0 +1,85 @@
+name: Daily Nifty 50 ML Signal Pipeline
+
+on:
+  schedule:
+    # 11:30 UTC Mon-Fri = 05:00 PM IST Mon-Fri (after NSE 3:30 PM close settles)
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      include_rl:
+        description: "Include PPO RL agent in daily ensemble (slower on CPU)"
+        type: boolean
+        default: false
+      long_only:
+        description: "Restrict signals to Long/Flat only (for NIFTYBEES / Index Funds)"
+        type: boolean
+        default: false
+      run_benchmark:
+        description: "Also run full purged walk-forward CV & benchmark report"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-nifty-algo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies (CPU PyTorch for GitHub runners)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Step 1 - Download max daily Nifty 50 prices
+        run: python src/download_data.py
+
+      - name: Step 2 - Build 520+ causal features
+        run: python src/build_features.py
+
+      - name: Step 3 - Build Triple-Barrier labels & sample weights
+        run: python src/build_labels.py
+
+      - name: Optional Steps 4 & 5 - Run Purged CV & Full Benchmark
+        if: ${{ github.event.inputs.run_benchmark == 'true' }}
+        run: |
+          python src/cv_and_pruning.py
+          python src/train_benchmark.py
+
+      - name: Step 6 - Generate live volatility-targeted Nifty signal
+        env:
+          INCLUDE_RL: ${{ github.event.inputs.include_rl || 'false' }}
+          LONG_ONLY: ${{ github.event.inputs.long_only || 'false' }}
+        run: |
+          FLAGS=""
+          if [ "$INCLUDE_RL" = "true" ]; then FLAGS="$FLAGS --include-rl"; fi
+          if [ "$LONG_ONLY" = "true" ]; then FLAGS="$FLAGS --long-only"; fi
+          python src/generate_live_signal.py $FLAGS
+
+      - name: Publish signal card to GitHub Job Summary
+        run: cat signals/LATEST_SIGNAL.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit updated data, signals, and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/nifty_daily.parquet signals/
+          if [ -d "reports" ]; then git add reports/; fi
+          if git diff --staged --quiet; then
+            echo "No new data or signal changes to commit."
+          else
+            DATE=$(date -u +"%Y-%m-%d")
+            git commit -m "chore(signal): update Nifty 50 daily signal ($DATE)"
+            git push
+          fi
