@@ -1,0 +1,11 @@
+yfinance>=0.2.50
+pandas>=2.2.0
+numpy>=1.26.0
+pyarrow>=17.0.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+lightgbm>=4.5.0
+catboost>=1.2.7
+torch>=2.4.0
+gymnasium>=1.0.0,<2.0
+stable-baselines3>=2.4.0
