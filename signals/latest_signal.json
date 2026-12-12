@@ -1,24 +1,24 @@
 {
-  "generated_utc": "2026-12-11 04:34:17 UTC",
+  "generated_utc": "2026-12-12 04:25:05 UTC",
   "as_of_date": "2026-12-11",
-  "nifty50_close": 25725.5,
+  "nifty50_close": 25921.8,
   "horizon_days": 20,
   "signal": "HOLD / FLAT",
   "action": "KEEP_CURRENT",
   "target_weight": 0.0,
   "raw_model_weight": 0.0,
   "prev_weight": 0.0,
-  "ensemble_edge": 0.0713,
+  "ensemble_edge": 0.0706,
   "model_edges": {
-    "lightgbm": 0.0496,
-    "catboost": 0.0677,
-    "tcn_attention": 0.0966,
+    "lightgbm": 0.0492,
+    "catboost": 0.0656,
+    "tcn_attention": 0.0969,
     "ppo_rl": null
   },
   "risk_metrics": {
-    "realized_vol_21d_pct": 13.24,
+    "realized_vol_21d_pct": 13.41,
     "target_vol_pct": 15.0,
-    "vol_regime_ratio_21_252": 1.056,
+    "vol_regime_ratio_21_252": 1.067,
     "stress_breaker_active": false
   },
   "train_rows": 4194,
