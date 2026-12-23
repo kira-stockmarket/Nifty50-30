@@ -1,12 +1,12 @@
-## Nifty 50 Algo Live Signal — 2026-12-22
+## Nifty 50 Algo Live Signal — 2026-12-23
 
 | Metric | Value |
 | :--- | :--- |
-| **Nifty 50 Close** | `25,465.20` |
-| **Signal** | **HOLD / FLAT** |
+| **Nifty 50 Close** | `25,526.00` |
+| **Signal** | **BUY** |
 | **Action** | `KEEP_CURRENT` (Prev: `+0%` -> New: `+0%`) |
-| **Ensemble Edge** | `+0.0776` |
-| **21d Realized Vol** | `13.47%` (Target: `15.0%`) |
+| **Ensemble Edge** | `+0.1217` |
+| **21d Realized Vol** | `12.93%` (Target: `15.0%`) |
 | **Stress Breaker** | `False` |
 
-**Model Breakdown:** LightGBM `+0.020` | CatBoost `+0.056` | TCN-Attn `+0.156`
+**Model Breakdown:** LightGBM `+0.004` | CatBoost `+0.075` | TCN-Attn `+0.286`
