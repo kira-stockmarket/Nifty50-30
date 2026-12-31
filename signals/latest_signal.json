@@ -1,26 +1,26 @@
 {
-  "generated_utc": "2026-12-30 18:37:43 UTC",
-  "as_of_date": "2026-12-30",
-  "nifty50_close": 25078.65,
+  "generated_utc": "2026-12-31 18:56:23 UTC",
+  "as_of_date": "2026-12-31",
+  "nifty50_close": 25309.9,
   "horizon_days": 20,
   "signal": "BUY",
-  "action": "REBALANCE",
+  "action": "KEEP_CURRENT",
   "target_weight": 0.0138,
-  "raw_model_weight": 0.0138,
-  "prev_weight": 0.1213,
-  "ensemble_edge": 0.1242,
+  "raw_model_weight": 0.0981,
+  "prev_weight": 0.0138,
+  "ensemble_edge": 0.1501,
   "model_edges": {
-    "lightgbm": 0.0952,
-    "catboost": 0.0938,
-    "tcn_attention": 0.1837,
+    "lightgbm": 0.1115,
+    "catboost": 0.0953,
+    "tcn_attention": 0.2434,
     "ppo_rl": null
   },
   "risk_metrics": {
-    "realized_vol_21d_pct": 12.08,
+    "realized_vol_21d_pct": 12.09,
     "target_vol_pct": 15.0,
-    "vol_regime_ratio_21_252": 0.621,
+    "vol_regime_ratio_21_252": 0.641,
     "stress_breaker_active": false
   },
-  "train_rows": 4206,
+  "train_rows": 4207,
   "selected_features_count": 60
 }
